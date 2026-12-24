@@ -480,6 +480,28 @@
   .rx-box.ms .rx-k { color: var(--coral-deep); }
   .rx-v { margin-top: 5px; font-size: 14px; font-weight: 700; line-height: 1.55; color: var(--esp); }
 
+  /* 이번 주 우리 아이 미션 (매주 바뀌는 재방문 카드) */
+  .wk-mission .mission-box {
+    margin-top: 13px; border-radius: 18px; padding: 15px 15px;
+    background: linear-gradient(135deg, var(--coral-tint) 0%, var(--sage-soft) 100%);
+    border: 1px solid var(--sage-line);
+  }
+  .wk-mission .mission-k { font-size: 11px; font-weight: 800; letter-spacing: 0.06em; color: var(--sage-deep); display: flex; align-items: center; gap: 5px; }
+  .wk-mission .mission-v { margin-top: 5px; font-size: 15px; font-weight: 800; line-height: 1.55; color: var(--esp); }
+  .wk-mission .mission-reward {
+    margin-top: 9px; border-radius: 12px; background: #fff; border: 1px dashed rgba(232, 106, 74, 0.34);
+    padding: 9px 11px; font-size: 12.5px; font-weight: 700; color: var(--esp-2); line-height: 1.5;
+  }
+  .wk-mission .mission-reward b { color: var(--coral-deep); }
+  .wk-mission .mission-btn {
+    margin-top: 11px; width: 100%; display: flex; align-items: center; justify-content: center; gap: 7px;
+    padding: 14px 12px; border-radius: 16px; font-size: 14.5px; font-weight: 800;
+    background: linear-gradient(135deg, #F07B58, #E86A4A); color: #fff;
+    box-shadow: 0 10px 22px rgba(232, 106, 74, 0.28); transition: all 0.18s;
+  }
+  .wk-mission .mission-btn:active { transform: scale(0.985); }
+  .wk-mission .mission-btn.on { background: var(--sage); box-shadow: 0 10px 22px rgba(46, 125, 91, 0.26); }
+
   /* share buttons */
   .share-row { display: grid; grid-template-columns: 1.15fr 1fr; gap: 10px; margin-top: 14px; }
   .btn {
@@ -529,7 +551,9 @@
   .goods-pick { margin-top: 13px; }
   .goods-pick-lbl { font-size: 12px; font-weight: 700; color: var(--esp-2); }
   .goods-pick-lbl span { font-weight: 600; color: var(--muted-2); margin-left: 4px; }
-  .goods-chips { margin-top: 8px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+  .goods-chips { margin-top: 8px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+  .goods-chip.talisman { border-color: rgba(232, 106, 74, 0.34); }
+  .goods-chip.talisman[aria-pressed="true"] { border-color: var(--coral); background: var(--coral-soft); color: var(--coral-deep); box-shadow: 0 0 0 2px rgba(232, 106, 74, 0.14); }
   .goods-chip {
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
     padding: 10px 4px; border-radius: 14px; border: 1.5px solid var(--line-strong);
@@ -1781,6 +1805,88 @@ function hierCaptionOf(r) {
   return `<b>${p} ${s}%</b> : ${o} ${rest}% — 간신히 ${J(o, '가', '이')} 주도권을 지켰지만, 반란은 이미 예약됐어요.`;
 }
 
+/* ══════════════════ 이번 주 우리 아이 미션 (재방문 루프) ══════════════════ */
+const MISSION_KEY_PREFIX = 'petmatch_weekly_mission_v1_';
+const WEEKLY_MISSIONS = {
+  dog: [
+    { m: '오늘 산책길에 평소보다 5분 더 돌아서 {pet:가} 마음껏 냄새 맡게 해주기', r: '{pet}의 꼬리 흔들림이 오늘 밤 꿈에도 남아요' },
+    { m: '산책 후 발바닥을 따뜻한 물로 닦아주고 3분만 마사지해주기', r: '{pet:가} 저녁 내내 발을 내밀고 자랑해요' },
+    { m: '오늘 간식은 한 조각씩 나눠 주며 앉아 한 번 더 연습하기', r: '칭찬 한 마디에 {pet}의 표정이 한층 뿌듯해져요' },
+    { m: '노즈워크 장난감에 간식 숨겨 10분만 놀이해주기', r: '{pet}의 냄새 탐지 실력이 오늘 기록을 갱신해요' },
+    { m: '오늘 산책 코스를 평소와 반대로 한 바퀴 돌아보기', r: '새 냄새 가득한 길에서 {pet}의 걸음이 신나져요' },
+    { m: '빗질 5분 + 귀 뒤와 배 만져주기로 스킨십 충전하기', r: '{pet:가} 눈을 감고 편안해하는 보상이 바로 와요' },
+    { m: '낮에 10분이라도 햇볕 아래에서 공놀이 한 판 하기', r: '저녁에 {pet:가} 꿀잠 자는 소리가 더 커져요' },
+    { m: '오늘 {pet} 사진 3장 찍어서 제일 잘 나온 한 장 남기기', r: '나중에 보면 웃음 나는 인생 사진이 하나 늘어요' },
+    { m: '물그릇을 새 물로 갈아주고 양치 한 번 해주기', r: '{pet}의 입 냄새가 오늘 하루 안녕해져요' },
+    { m: '오늘은 이름 부를 때마다 오면 바로 칭찬과 간식 주기', r: '{pet}의 대답 속도가 눈에 띄게 빨라져요' },
+    { m: '짧은 기다려 훈련 3번만 해보기', r: '성공하면 {pet:가} 꼬리를 세워 자랑해요' },
+    { m: '방석과 이불 털을 제거하고 {pet}에게 새 자리처럼 정리해주기', r: '{pet:가} 더 편하게 누워 자는 모습을 볼 수 있어요' },
+    { m: '집 안에서 간식 숨바꼭질 5분만 놀아주기', r: '{pet}의 집중력이 오늘따라 반짝여요' },
+    { m: '오늘은 {pet:와} 눈을 5초 마주치고 이름 한 번 다정하게 불러주기', r: '{pet}의 시선이 하루 종일 집사 뒤를 따라와요' },
+    { m: '외출 다녀와서 {pet}에게 먼저 인사하고 냄새 맡게 해주기', r: '오늘 하루 외출 불안이 한결 줄어들어요' },
+    { m: '산책 중에 {pet:가} 멈추면 3초만 기다려 주기', r: '{pet:가} 리드하는 산책의 재미를 알게 돼요' },
+    { m: '좋아하는 장난감으로 5분만 실컷 뛰어놀게 해주기', r: '저녁 밥그릇이 금세 비는 걸 볼 수 있어요' },
+    { m: '오늘 {pet}의 몸을 위에서 아래로 한 번 훑어보며 건강 체크하기', r: '이상 징후를 일찍 발견하는 제일 좋은 습관이에요' }
+  ],
+  cat: [
+    { m: '낚싯대 장난감으로 10분만 {pet:와} 사냥 놀이 해주기', r: '놀고 나면 {pet:가} 만족스럽게 세수해요' },
+    { m: '오늘 간식은 한 개씩 던져서 {pet:가} 쫓아오게 해주기', r: '{pet}의 사냥 본능이 꿀잠으로 이어져요' },
+    { m: '창가 자리를 햇볕 드는 곳으로 정리해 주기', r: '{pet:가} 고양이 만세 자세로 낮잠을 즐겨요' },
+    { m: '쓰다듬다가 {pet:가} 싫어하면 바로 멈춰주기', r: '존중받은 {pet:가} 먼저 다가와 머리를 부딪혀요' },
+    { m: '화장실 모래를 통째로 갈아주고 앞면을 평평하게 정리하기', r: '{pet:가} 볼일 볼 때 발을 더럽히지 않아요' },
+    { m: '오늘은 박스나 종이봉투를 하나 놓아주기', r: '{pet:가} 들어가서 두 발만 빼꼼 내미는 귀여움이 온다' },
+    { m: '높은 곳에 올라갈 수 있게 캣타워를 창가 쪽으로 옮겨주기', r: '{pet:가} 높은 자리에서 집사를 내려다보며 만족해요' },
+    { m: '오늘 {pet}가 좋아하는 턱밑을 3분만 긁어주기', r: '{pet:가} 눈을 감고 그르릉 소리를 내요' },
+    { m: '물그릇을 새 물로 채우고 마시는 자리를 조용한 곳으로 옮겨주기', r: '고양이는 물이 있는 자리에 민감해서 더 잘 마셔요' },
+    { m: '오늘은 {pet:가} 먼저 다가올 때까지 기다렸다가 말 걸어주기', r: '{pet:가} 집사의 매너에 신뢰를 더해요' },
+    { m: '빗질을 3분만 하고 털뭉치를 식탁에서 치워주기', r: '{pet}의 헤어볼 걱정이 한 줌 줄어요' },
+    { m: '오늘은 간식 봉지를 흔들지 말고 조용히 하나만 꺼내주기', r: '{pet:가} 기대 이상으로 얌전히 기다려요' },
+    { m: '발톱과 귀 안쪽을 1분만 살펴보기', r: '조용히 확인해 두면 나중에 병원 가기가 수월해요' },
+    { m: '오늘은 {pet:와} 눈을 깜빡이며 천천히 윙크해주기', r: '{pet:가} 꼬리를 세우고 다가올지도 몰라요' },
+    { m: '고양이 풀 간식이나 캣잎을 한 번 맡게 해주기', r: '{pet:가} 천국을 잠깐 다녀와요' },
+    { m: '오늘 밤에는 사냥 놀이 5분 후 바로 간식 주기', r: '사냥-먹이-잠 루틴으로 {pet:가} 밤에 조용해져요' },
+    { m: '평소 안 만지는 등과 꼬리 끝은 오늘 건드리지 않기', r: '{pet:가} 경계를 지켜준 집사를 믿어요' },
+    { m: '오늘 {pet}가 좋아하는 소리나 음악을 틀어놓고 지켜보기', r: '{pet:가} 귀를 쫑긋 세우고 편안해져요' }
+  ]
+};
+function isoWeekInfo(d) {
+  const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+  const dayNum = t.getUTCDay() || 7;
+  t.setUTCDate(t.getUTCDate() + 4 - dayNum);
+  const isoYear = t.getUTCFullYear();
+  const yearStart = new Date(Date.UTC(isoYear, 0, 1));
+  const week = Math.ceil((((t - yearStart) / 86400000) + 1) / 7);
+  // 연속 주 인덱스 (그 주 월요일 기준) — 해가 바뀌어도 1주씩 이어짐
+  const mon = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+  const dn = mon.getUTCDay() || 7;
+  mon.setUTCDate(mon.getUTCDate() - (dn - 1));
+  const contWeek = Math.round(mon.getTime() / (7 * 86400000));
+  return { key: `${isoYear}-W${String(week).padStart(2, '0')}`, isoYear, week, contWeek };
+}
+function weeklyMissionFor(kind, petName, wk) {
+  const pool = WEEKLY_MISSIONS[kind === 'cat' ? 'cat' : 'dog'];
+  const base = hashStr(`${kind === 'cat' ? 'cat' : 'dog'}|${String(petName || '').trim()}`);
+  // 보폭 5 (풀 길이 18과 서로소) → 주가 바뀔 때마다 미션이 반드시 바뀜
+  const idx = (base + wk.contWeek * 5) % pool.length;
+  return pool[idx];
+}
+function toggleWeeklyMission(btn) {
+  const week = btn.dataset.week;
+  if (!week) return;
+  const key = MISSION_KEY_PREFIX + week;
+  const next = lsGet(key) !== '1';
+  lsSet(key, next ? '1' : null);
+  btn.classList.toggle('on', next);
+  btn.setAttribute('aria-pressed', String(next));
+  btn.textContent = next ? '✅ 이번 주 미션 완료 — 다시 누르면 취소' : '☑️ 미션 완료 체크';
+  if (next) {
+    gcEvent('click/pet-mission', '이번 주 우리 아이 미션 완료 체크');
+    toast(`이번 주 미션 완료! 보상: ${btn.dataset.reward || '칭찬 한 트럭'} 🐾`);
+  } else {
+    toast('미션 완료 체크를 취소했어요.');
+  }
+}
+
 function renderResult(r) {
   const ePet = esc(r.input.petName), eOwner = esc(r.input.ownerName), eBreed = esc(r.breed);
   const kindInfo = KIND_INFO[r.kind];
@@ -1801,6 +1907,14 @@ function renderResult(r) {
       <div class="axis-track"><div class="axis-fill" data-w="${a.v}" style="background:${a.bg}"></div></div>
       <div class="axis-note">${esc(a.note)}</div>
     </div>`).join('');
+
+  // 이번 주 우리 아이 미션 (ISO 주차 + 종류 + 이름 해시 → 매주 바뀜)
+  const wk = isoWeekInfo(new Date());
+  const wm = weeklyMissionFor(r.kind, r.input.petName, wk);
+  const wmMission = esc(fillTpl(wm.m, r.input.petName, r.input.ownerName));
+  const wmReward = esc(fillTpl(wm.r, r.input.petName, r.input.ownerName));
+  const wmKey = MISSION_KEY_PREFIX + wk.key;
+  const wmDone = lsGet(wmKey) === '1';
 
   const html = `
   <section class="hero-card">
@@ -1882,6 +1996,20 @@ function renderResult(r) {
     </div>
   </section>
 
+  <section class="rcard wk-mission" id="weeklyMission" data-week="${wk.key}">
+    <div class="rcard-head">
+      <div class="rcard-title">📅 이번 주 우리 아이 미션</div>
+      <span class="tag">${wk.key}</span>
+    </div>
+    <div class="rcard-sub">${ePet} 맞춤 · 매주 월요일 새 미션이 나와요</div>
+    <div class="mission-box">
+      <div class="mission-k">🎯 이번 주 미션</div>
+      <div class="mission-v">${wmMission}</div>
+      <div class="mission-reward"><b>🎁 보상</b> · ${wmReward}</div>
+    </div>
+    <button type="button" class="mission-btn ${wmDone ? 'on' : ''}" data-act="mission" data-week="${wk.key}" data-reward="${wmReward}" aria-pressed="${wmDone}">${wmDone ? '✅ 이번 주 미션 완료 — 다시 누르면 취소' : '☑️ 미션 완료 체크'}</button>
+  </section>
+
   <div class="share-row">
     <button type="button" class="btn btn-dark" data-act="save">📸 결과 카드 저장</button>
     <button type="button" class="btn btn-light" data-act="share">🔗 공유하기</button>
@@ -1911,13 +2039,14 @@ function renderResult(r) {
         <span class="offer-no">NO.3</span>
       </div>
       <h3 class="offer-title" id="offerTitle3">우리 아이 커스텀 굿즈</h3>
-      <p class="offer-desc"><b>키링 · 폰케이스 · 머그컵</b> — 방금 만든 폴라로이드 카드로 아크릴 키링·폰케이스·머그컵 소량 제작 (재고 없는 주문 제작 예정)</p>
+      <p class="offer-desc"><b>키링 · 부적 키링 · 폰케이스 · 머그컵</b> — 방금 만든 폴라로이드 카드로 아크릴 키링·부적 키링·폰케이스·머그컵 소량 제작 (재고 없는 주문 제작 예정)</p>
       <div class="goods-pick">
         <div class="goods-pick-lbl">제일 끌리는 굿즈는?<span>1개 선택</span></div>
         <div class="goods-chips" role="group" aria-label="관심 굿즈 선택">
           <button type="button" class="goods-chip" data-act="goods-pick" data-pick="keyring" aria-pressed="${state.goodsPick === 'keyring'}"><span class="ic">🔑</span>키링</button>
           <button type="button" class="goods-chip" data-act="goods-pick" data-pick="case" aria-pressed="${state.goodsPick === 'case'}"><span class="ic">📱</span>폰케이스</button>
           <button type="button" class="goods-chip" data-act="goods-pick" data-pick="mug" aria-pressed="${state.goodsPick === 'mug'}"><span class="ic">☕</span>머그컵</button>
+          <button type="button" class="goods-chip talisman" data-act="goods-pick" data-pick="talisman" aria-pressed="${state.goodsPick === 'talisman'}"><span class="ic">🧿</span>부적 키링</button>
         </div>
       </div>
       <button type="button" class="offer-btn ${state.goodsNotify ? 'on' : ''}" data-act="goods-notify" aria-pressed="${state.goodsNotify}">${state.goodsNotify ? '✅ 굿즈 출시 알림 받음 — 다시 누르면 취소' : '🔔 굿즈 출시 알림 받기'}</button>
@@ -2387,13 +2516,13 @@ async function shareResult() {
   const r = state.result;
   if (!r) return;
   gcEvent('click/pet-share-card', '공유하기');
-  const text = `${r.input.petName} × ${r.input.ownerName} 궁합 ${r.overall}%! 전생 관계는 「${r.title.t}」래요 🐾`;
+  const text = `${r.input.petName} × ${r.input.ownerName} 궁합 ${r.overall}%! 전생 관계는 「${r.title.t}」래요 🐾\n우리 아이 전생 궁합, 나도 해보기 👉 ${SHARE_URL}`;
   if (navigator.share) {
     try { await navigator.share({ title: '반려동물 · 집사 궁합', text, url: SHARE_URL }); return; }
     catch (e) { if (e && e.name === 'AbortError') return; }
   }
   try {
-    await navigator.clipboard.writeText(`${text} ${SHARE_URL}`);
+    await navigator.clipboard.writeText(text);
     toast('링크를 복사했어요! 친구에게 붙여넣어 보내보세요 💌');
   } catch (e) {
     toast('주소창의 링크를 복사해서 공유해 보세요!');
@@ -2404,8 +2533,10 @@ async function shareResult() {
 const PICK_EVENTS = {
   keyring: ['click/pet-goods-keyring', '굿즈 관심 — 키링'],
   case: ['click/pet-goods-case', '굿즈 관심 — 폰케이스'],
-  mug: ['click/pet-goods-mug', '굿즈 관심 — 머그컵']
+  mug: ['click/pet-goods-mug', '굿즈 관심 — 머그컵'],
+  talisman: ['click/pet-goods-talisman', '굿즈 관심 — 부적 키링']
 };
+const PICK_LABELS = { keyring: '키링', case: '폰케이스', mug: '머그컵', talisman: '부적 키링' };
 function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
 function lsSet(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
 function syncOfferUI() {
@@ -2440,6 +2571,10 @@ function toggleGoodsNotify() {
   syncOfferUI();
   if (state.goodsNotify) {
     gcEvent('click/pet-goods-interest', '커스텀 굿즈 출시 알림');
+    // 선택해 둔 굿즈가 있으면 '어떤 굿즈 알림을 눌렀는지'까지 함께 집계 (예: click/pet-goods-interest-talisman)
+    if (state.goodsPick && PICK_LABELS[state.goodsPick]) {
+      gcEvent(`click/pet-goods-interest-${state.goodsPick}`, `굿즈 출시 알림 — ${PICK_LABELS[state.goodsPick]}`);
+    }
     toast('굿즈 출시 알림을 찜했어요! 실제 결제 창은 아니고, 출시 준비되면 알려드릴게요 🐾');
   } else {
     toast('굿즈 출시 알림을 취소했어요.');
@@ -2579,6 +2714,7 @@ function bindEvents() {
     else if (act === 'report-notify') { toggleReportNotify(); }
     else if (act === 'goods-notify') { toggleGoodsNotify(); }
     else if (act === 'goods-pick') { pickGoods(el.dataset.pick); }
+    else if (act === 'mission') { toggleWeeklyMission(el); }
   });
 
   /* 하단/상단 버튼 */

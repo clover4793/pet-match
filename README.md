@@ -13,11 +13,12 @@
 - **우리 집 실제 서열**: 아이 : 집사 비율 게이지.
 - **전생 관계 타이틀**: 강아지 16종 · 고양이 16종.
 - **팩폭 3줄 ↔ 순한맛 3줄** 말투 전환.
-- **처방 & 오늘의 미션**, **1080×1350 PNG 결과 카드 저장**, **공유하기**.
+- **처방 & 오늘의 미션**, **1080×1350 PNG 결과 카드 저장**, **공유하기**(공유 문구에 `우리 아이 전생 궁합, 나도 해보기 👉 https://clover4793.github.io/pet-match/` 포함).
+- **이번 주 우리 아이 미션** (재방문 루프): ISO 주차 + 강아지/고양이 종류 + 이름 해시로 매주 바뀌는 집사 미션 1개 + 보상 한 줄(강아지 18종 · 고양이 18종). `미션 완료 체크` 버튼은 `localStorage`(`petmatch_weekly_mission_v1_YYYY-Www`)에 주차별 저장.
 - **수익화 수요 테스트 카드 2종** (`localStorage` 알림 찜, 실제 결제 없음 · 실제 결제 창 아님 안내):
   - ② 심화 리포트 · 폰 배경화면 세트 990원 — 오픈 알림 찜하기
-  - ③ 우리 아이 커스텀 굿즈(키링 · 폰케이스 · 머그컵) — 출시 알림 받기 + 관심 굿즈 1탭 체크(키링/폰케이스/머그컵)
-- **방문·클릭 집계**: GoatCounter(`saju2027.goatcounter.com` 재사용). 페이지뷰 경로 `/pet-match/`, 클릭 이벤트는 모두 `click/pet-*` 접두사 (`click/pet-match-view`, `click/pet-save-card`, `click/pet-share-card`, `click/pet-pay-990-report`, `click/pet-goods-interest`, `click/pet-goods-keyring`, `click/pet-goods-case`, `click/pet-goods-mug`). `window.goatcounter.count` 가드 적용.
+  - ③ 우리 아이 커스텀 굿즈(키링 · 부적 키링 · 폰케이스 · 머그컵) — 출시 알림 받기 + 관심 굿즈 1탭 체크(키링/폰케이스/머그컵/부적 키링, 모바일 2×2 배열)
+- **방문·클릭 집계**: GoatCounter(`saju2027.goatcounter.com` 재사용). 페이지뷰 경로 `/pet-match/`, 클릭 이벤트는 모두 `click/pet-*` 접두사 (`click/pet-match-view`, `click/pet-save-card`, `click/pet-share-card`, `click/pet-mission`, `click/pet-pay-990-report`, `click/pet-goods-interest`, `click/pet-goods-keyring`, `click/pet-goods-case`, `click/pet-goods-mug`, `click/pet-goods-talisman`, `click/pet-goods-interest-{keyring,case,mug,talisman}`). `window.goatcounter.count` 가드 적용.
 
 ## 배포
 
