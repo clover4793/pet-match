@@ -548,6 +548,66 @@
   .offer-btn:active { transform: scale(0.985); }
   .offer-btn.on { background: var(--sage); box-shadow: 0 10px 22px rgba(46, 125, 91, 0.26); }
   .offer-note { margin: 9px 0 0; text-align: center; font-size: 11px; color: var(--muted-2); line-height: 1.5; }
+
+  /* 오픈 베타 무료 심화 리포트 */
+  .beta-report { margin-top: 15px; padding-top: 14px; border-top: 1px dashed rgba(232, 106, 74, 0.36); display: grid; gap: 13px; }
+  .beta-report.hidden { display: none; }
+  .beta-notice {
+    border-radius: 14px; padding: 11px 13px;
+    background: var(--coral-soft); border: 1px solid rgba(232, 106, 74, 0.28);
+    color: var(--coral-deep); font-size: 12.5px; font-weight: 800; line-height: 1.55;
+  }
+  .beta-head { display: grid; gap: 4px; }
+  .beta-pill-report {
+    display: inline-flex; align-items: center; gap: 5px; width: fit-content;
+    padding: 4px 10px; border-radius: 99px;
+    background: var(--sage-soft); border: 1px solid var(--sage-line); color: var(--sage-deep);
+    font-size: 10.5px; font-weight: 800; letter-spacing: 0.02em;
+  }
+  .beta-title { margin: 2px 0 0; font-family: var(--serif); font-size: 17.5px; font-weight: 800; line-height: 1.38; color: var(--esp); }
+  .beta-meta { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.55; }
+  .beta-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 3px; }
+  .beta-tag { font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 99px; background: #FFF4EC; border: 1px solid rgba(232, 106, 74, 0.22); color: var(--coral-deep); }
+  .beta-tag.sage { background: var(--sage-soft); border-color: var(--sage-line); color: var(--sage-deep); }
+  .beta-sec { display: grid; gap: 8px; }
+  .beta-sec-title { margin: 0; font-family: var(--serif); font-size: 15px; font-weight: 800; line-height: 1.35; color: var(--esp); }
+  .beta-sec-sub { margin: 0; font-size: 11.5px; color: var(--muted); line-height: 1.5; }
+  .beta-quarter-grid { display: grid; gap: 8px; }
+  .beta-quarter { background: #FFFDF9; border: 1px solid var(--line); border-radius: 14px; padding: 11px 12px; }
+  .beta-q-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+  .beta-q-title { font-size: 12.5px; font-weight: 800; color: var(--coral-deep); }
+  .beta-q-lines { margin-top: 6px; display: grid; gap: 4px; }
+  .beta-q-lines p { margin: 0; font-size: 12.5px; line-height: 1.55; color: var(--esp); }
+  .beta-key-card { background: #FFFDF9; border: 1px solid var(--line); border-radius: 14px; padding: 11px 12px; display: grid; gap: 7px; }
+  .beta-key-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .beta-key-name { font-size: 13px; font-weight: 800; color: var(--esp); }
+  .beta-key-row { display: grid; gap: 2px; }
+  .beta-k-small { font-size: 10.5px; font-weight: 800; letter-spacing: 0.02em; color: var(--sage-deep); }
+  .beta-key-row.avoid .beta-k-small { color: var(--coral-deep); }
+  .beta-key-row p { margin: 0; font-size: 12.5px; line-height: 1.55; color: var(--esp); }
+  .beta-routine { display: flex; align-items: flex-start; gap: 9px; background: #FFFDF9; border: 1px solid var(--line); border-radius: 14px; padding: 10px 11px; }
+  .beta-routine-num { flex: none; width: 22px; height: 22px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; background: var(--coral); color: #fff; font-family: var(--serif); font-size: 11.5px; font-weight: 800; margin-top: 1px; }
+  .beta-routine-body { min-width: 0; display: grid; gap: 2px; }
+  .beta-routine-title { font-size: 13px; font-weight: 800; color: var(--esp); }
+  .beta-routine-how { margin: 0; font-size: 12.5px; line-height: 1.55; color: var(--esp); }
+  .beta-routine-why { margin: 0; font-size: 11.5px; line-height: 1.5; color: var(--muted); }
+  .beta-lucky { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .beta-lucky-box { background: #FFFDF9; border: 1px solid var(--line); border-radius: 14px; padding: 10px 11px; display: flex; flex-direction: column; gap: 3px; }
+  .beta-lucky-l { font-size: 10.5px; font-weight: 800; color: var(--muted); }
+  .beta-lucky-v { font-size: 13px; font-weight: 800; color: var(--esp); display: flex; align-items: center; gap: 6px; }
+  .beta-swatch { width: 16px; height: 16px; border-radius: 5px; border: 1px solid rgba(0,0,0,0.15); display: inline-block; flex: none; }
+  .beta-rx { grid-column: 1 / -1; background: linear-gradient(135deg, var(--coral-tint), var(--sage-soft)); border: 1px solid var(--sage-line); border-radius: 14px; padding: 11px 12px; }
+  .beta-rx p { margin: 4px 0 0; font-size: 12.5px; font-weight: 700; line-height: 1.55; color: var(--esp); }
+  .beta-story { background: var(--cream-2); border: 1px dashed var(--line-strong); border-radius: 14px; padding: 11px 12px; }
+  .beta-story p { margin: 4px 0 0; font-size: 12.5px; line-height: 1.6; color: var(--esp); }
+  .beta-copy-btn {
+    width: 100%; padding: 13px 12px; border-radius: 15px; border: 1.5px solid var(--line-strong);
+    background: #FFFDF9; color: var(--esp); font-size: 13.5px; font-weight: 800;
+  }
+  .beta-copy-btn:active { transform: scale(0.985); }
+  .beta-disclaimer { margin: 0; font-size: 11px; color: var(--muted-2); text-align: center; line-height: 1.5; }
+  @media (max-width: 350px) { .beta-lucky { grid-template-columns: 1fr; } }
+
   .goods-pick { margin-top: 13px; }
   .goods-pick-lbl { font-size: 12px; font-weight: 700; color: var(--esp-2); }
   .goods-pick-lbl span { font-weight: 600; color: var(--muted-2); margin-left: 4px; }
@@ -1493,6 +1553,7 @@ const state = {
   ownerTraits: [],
   tone: 'blunt',
   result: null,
+  reportUnlocked: false,
   reportNotify: false,
   goodsNotify: false,
   goodsPick: null
@@ -1887,6 +1948,301 @@ function toggleWeeklyMission(btn) {
   }
 }
 
+/* ══════════════════ 오픈 베타 무료 심화 리포트 (990원 버튼 → 즉시 전체 공개) ══════════════════ */
+const PET_BETA_NOTICE = '🎉 정식 오픈 전 베타 기념! 오늘 눌러 주신 분께 무료로 전체 내용을 열어 드렸어요.';
+
+const PET_INNER_TAG = {
+  aff: "{owner:가} 한 번만 쳐다봐도 꼬리 끝이 먼저 흔들리는 거, 나도 못 말려. 애교는 내 생존 기술이자 사랑 표현이야.",
+  food: "간식 봉지 스르륵 소리 0.3초 전에 이미 귀가 켜졌어. 내 하루의 하이라이트는 언제나 먹는 시간이야.",
+  pride: "부른다고 다 오는 게 아니야. 내가 갈 때 가는 거지 — 근데 {owner:가} 있어야 그 거리도 계산이 돼.",
+  walk: "현관문 열리는 소리만 나도 심장이 두 배로 뛰어. 밖은 냄새로 가득한 내 놀이터야.",
+  home: "밖은 냄새도 소리도 너무 많아. 담요 속, {owner} 옆자리가 내 세상에서 제일 안전한 성이야.",
+  jealous: "다른 냄새? 못 본 거 아니야. 오늘 하루 종일 삐져 있을 테니 제일 먼저 나한테 와.",
+  scared: "갑자기 큰 소리가 나면 심장이 쿵 내려앉아. 그래도 {owner} 목소리가 들리면 조금씩 괜찮아져.",
+  stubborn: "내가 정한 자리, 내가 정한 시간은 쉽게 안 바꿔. 그게 고집이 아니라 내 안전 지도야.",
+  genius: "{owner:가} 간식 숨긴 곳, 사실 다 기억하고 있어. 내 머리는 호기심으로 24시간 돌아가.",
+  sleepy: "세상에서 제일 좋은 건 낮잠. 자는 동안 나는 꿈에서도 {owner} 옆을 지키고 있어.",
+  naughty: "가만히 있으면 몸이 근질근질해. 이 소파, 저 커튼 — 전부 내 놀이터 후보지야.",
+  friendly: "사람도 냄새도 새로운 것도 다 반가워. 내 꼬리는 오늘도 세상에 인사 중이야.",
+  none: "내 속마음은 쉽게 말 안 하는 편이지만, {owner} 눈빛만 보면 다 통하는 것 같아."
+};
+
+const PET_INNER_TRAIT = {
+  walker: "{owner:가} 산책만 나가자고 하면 나도 이미 현관에서 점프 중이야. 이 호흡은 진짜 찰떡이야.",
+  homebody: "{owner:가} 계획은 늘 집에서 뒹굴기. 나도 그게 제일 좋아 — 같이 뒹굴면 세상 근심이 다 사라져.",
+  snacker: "{owner} 손은 간식 주느라 바빠서 좋지만, 가끔은 그 손으로 배를 30초만 긁어줬으면.",
+  trainer: "{owner:가} '앉아'를 5분씩 진지하게 가르쳐. 솔직히 나는 이미 알지만, 그 열정이 귀여워서 맞춰주는 거야.",
+  shutter: "카메라 렌즈 맞은편이 항상 {owner} 얼굴이라 나도 은근히 포즈를 연구하게 돼.",
+  talker: "{owner:가} 오늘 하루 이야기를 다 떠들어. 내가 다 듣고 있다는 거 알지? 고개 끄덕여.",
+  none: "내 마음은 아직 비밀이라지만… 사실 {owner} 눈빛만 봐도 다 읽혀."
+};
+
+const PET_ROUTINE_TAG = {
+  aff: { title: '출근 전 60초 애정 충전', how: '현관 나가기 전 1분간 눈 맞추고 이름 부르며 꼬리·턱 밑을 쓰다듬어 주기', why: '작은 이별을 예측 가능하게 만들어 분리불안을 줄여 줘요.' },
+  food: { title: '3번 쪼개 먹기 루틴', how: '하루 간식을 3조각으로 나눠 식사 전 "앉아" 후 한 조각씩 주기', why: '기대심리와 몸무게를 같이 관리하고 끼니 리듬이 안정돼요.' },
+  pride: { title: '먼저 가지 않기 게임', how: '부르지 말고 옆에 앉아 기다리다가 {pet:가} 먼저 눈을 맞추면 간식 주기', why: '다가오는 쪽이 항상 더 만족스러워서 신뢰가 쌓여요.' },
+  walk: { title: '냄새 10분 자유 산책', how: '산책길에서 한 장소에 30초씩 멈춰 {pet:가} 냄새를 충분히 맡게 하기', why: '시간보다 냄새 맡는 자유가 스트레스를 확 줄여 줘요.' },
+  home: { title: '집 안 탐험 코스 만들기', how: '담요·박스로 숨숨집 2곳을 만들고 간식 3개를 숨겨 찾게 하기', why: '집 안에서도 냄새 사냥으로 활동량과 만족도를 채울 수 있어요.' },
+  jealous: { title: '냄새 인사 먼저', how: '밖에서 돌아오면 다른 냄새 밴 손·옷을 {pet}에게 먼저 냄새 맡게 하기', why: '심장이 먼저 안심하고 삐짐이 줄어요.' },
+  scared: { title: '소리 = 간식 연습', how: '초인종·낯선 소리를 작게 들려주고 바로 간식 한 조각 주기 (하루 3회)', why: '무서운 소리가 좋은 일로 연결돼서 둔감해져요.' },
+  stubborn: { title: '한 가지 신호만', how: '"앉아" 같은 신호 하나를 정해 같은 말·같은 손짓으로 5분 연습하기', why: '예측 가능할 때 협조가 잘 돼요.' },
+  genius: { title: '10분 두뇌 퍼즐', how: '퍼즐 토이나 종이컵에 간식 숨기고 냄새로 찾게 하기', why: '머리 쓸 놀이가 스트레스와 장난기를 같이 풀어 줘요.' },
+  sleepy: { title: '해 질 녘 10분 놀이', how: '해 질 무렵 10분만 좋아하는 놀이를 하고 바로 잠자리로 데려가기', why: '낮잠은 충분히, 밤잠 리듬을 맞춰 줘요.' },
+  naughty: { title: '장난감 3개 로테이션', how: '장난감을 한 번에 다 주지 말고 3개씩 번갈아 내어주기', why: '신선함이 오래 유지돼서 가구를 덜 뜯어요.' },
+  friendly: { title: '새 냄새 한 번씩', how: '산책 중 새로운 사람·냄새·장소를 하루 한 번씩 경험하게 해 주기', why: '세상 경험이 늘수록 사회성이 좋아져요.' },
+  none: { title: '하루 10분 1:1 놀이', how: '정해진 시간에 폰을 멀리 두고 {pet:가} 좋아하는 놀이 10분 하기', why: '짧아도 집중된 시간이 관계를 단단하게 해요.' }
+};
+
+const PET_ROUTINE_TRAIT = {
+  walker: { title: '아침·저녁 산책 코스 나누기', how: '아침 10분 + 저녁 15분, 한 번은 평소 안 가본 골목으로', why: '산책광 아이의 에너지를 예측 가능한 루틴으로 채워요.' },
+  homebody: { title: '소파 위 노즈워크', how: '담요 위에 간식 3개 숨겨 찾게 하고 5분 빗질', why: '집 안에서도 만족감을 주는 조용한 놀이예요.' },
+  snacker: { title: '간식 회계 루틴', how: '하루 간식은 3조각으로 정해 봉투에 미리 나눠 두기', why: '눈 마주칠 때마다 주는 간식을 줄이고 기대를 예측 가능하게 해요.' },
+  trainer: { title: '5분 미니 훈련 놀이', how: '"앉아-기다려-터치"를 2분씩 나눠 놀이처럼 하고 칭찬 크게', why: '규칙을 함께 만들수록 아이가 더 즐거워해요.' },
+  shutter: { title: '사진 타이밍 3초', how: '간식을 주기 직전 3초 멈춰 사진 찍고 바로 간식 보상', why: '포즈가 예뻐지고 카메라를 좋아하게 돼요.' },
+  talker: { title: '수다 산책', how: '산책하며 오늘 일기를 들려주고 아이 이름 부를 때마다 눈 맞추기', why: '말 걸어 주는 시간이 유대감을 채워요.' },
+  none: { title: '하루 10분 1:1 놀이', how: '정해진 시간에 폰을 멀리 두고 좋아하는 놀이 10분', why: '짧아도 집중된 시간이 관계를 단단하게 해요.' }
+};
+
+function petAgeRoutine(kind, humanAge) {
+  const bucket = humanAge < 15 ? 0 : humanAge < 26 ? 1 : humanAge < 41 ? 2 : humanAge < 61 ? 3 : 4;
+  const dog = [
+    { title: '아기 시절 5분 놀이', how: '5분 놀이 3번 + 낮잠 자리 미리 만들어 주기', why: '아기는 산책·놀이를 짧고 자주 나눠야 지치지 않아요.' },
+    { title: '청춘 에너지 발산', how: '아침·저녁 20분 산책 + 저녁 노즈워크 10분', why: '에너지가 넘치는 만큼 신체+머리 운동을 같이 시켜요.' },
+    { title: '한창때 관절 루틴', how: '15분 산책 후 발바닥·관절 3분 마사지', why: '체력 좋은 시기에 관절 관리를 해 두면 오래 함께해요.' },
+    { title: '노련미 산책', how: '천천히 10분 산책 2번 + 계단 대신 완만한 길', why: '관절 부담을 줄이고 냄새 맡을 시간을 충분히 줘요.' },
+    { title: '원로 5분 산책', how: '5분 산책 3번 + 부드러운 빗질과 따뜻한 자리', why: '짧게 자주 움직이게 해 주면 컨디션 유지에 좋아요.' }
+  ];
+  const cat = [
+    { title: '아기 고양이 5분 놀이', how: '낚싯대 5분 3번 + 숨숨집 2개', why: '아기는 짧은 사냥 놀이를 자주 해야 안정돼요.' },
+    { title: '청춘 사냥 놀이', how: '저녁 10분 낚싯대 놀이 후 바로 간식 → 잠', why: '사냥-먹이-잠 루틴이 밤 우다다를 줄여요.' },
+    { title: '한창때 높은 곳 탐험', how: '캣타워·숨숨집 위치를 바꿔 주고 10분 놀이', why: '영역 탐험이 만족감을 높여요.' },
+    { title: '노련미 짧은 놀이', how: '5분 낚싯대 놀이 하루 2번 + 부드러운 빗질', why: '관절 부담을 줄이며 사냥 본능을 채워요.' },
+    { title: '원로 고양이 5분 돌봄', how: '5분 놀이 하루 2번 + 따뜻한 자리·물그릇 가까이', why: '조용하고 편안한 환경이 제일 좋아요.' }
+  ];
+  return (kind === 'cat' ? cat : dog)[bucket];
+}
+
+const PET_SULK = {
+  aff: { point: '{owner:가} 갑자기 자리를 비우거나 관심이 다른 곳으로 쏠릴 때', fix: '문 닫기 전 3초 눈 맞추고 "금방 와" 말해 주기' },
+  food: { point: '간식을 주다가 갑자기 끊거나 냄새만 맡게 할 때', fix: '반 조각을 쪼개서라도 "먹어" 신호와 함께 끝내기' },
+  pride: { point: '무리하게 안아 올리거나 억지로 부를 때', fix: '먼저 다가올 때까지 옆에 앉아 기다리기 (고양이는 천천히 눈깜빡 윙크)' },
+  walk: { point: '산책 시간이 갑자기 줄거나 냄새 맡기를 끊을 때', fix: '출발 전 2분만 먼저 냄새 맡게 하고 "가자" 신호 주기' },
+  home: { point: '낯선 소리·손님 때문에 안전 구역이 침범당할 때', fix: '숨숨집·담요 자리로 먼저 안내하고 간식 한 조각' },
+  jealous: { point: '다른 냄새가 밴 손·다른 동물을 먼저 만졌을 때', fix: '내 옷·손을 {pet}에게 먼저 냄새 맡게 하고 바로 간식 자리' },
+  scared: { point: '초인종·큰 소리·갑작스러운 이동', fix: '그 소리 뒤 바로 간식 → 소리 = 좋은 일로 학습' },
+  stubborn: { point: '명령을 바꿔 말하거나 예고 없이 일정을 바꿀 때', fix: '한 가지 신호·한 가지 루틴만, 끝내고 바로 칭찬' },
+  genius: { point: '머리 쓸 놀이 없이 멍하니 있는 시간이 길 때', fix: '5분 퍼즐·숨은 간식 찾기로 뇌에 연료 넣기' },
+  sleepy: { point: '낮잠 깨울 때·갑자기 일찍 출발할 때', fix: '조명을 서서히 켜고 3분 후 이동, 해 질 녘 놀이로 리듬' },
+  naughty: { point: '장난감이 한 주 넘게 그대로일 때', fix: '장난감을 반만 보관하고 3개씩 로테이션' },
+  friendly: { point: '새 사람을 만났는데 인사 타이밍을 빼앗겼을 때', fix: '간식 훈련 "눈 마주치기" 한 번 후 자유롭게 인사' },
+  none: { point: '갑작스러운 일정 변경과 낯선 환경', fix: '변화 전 5분 여유 + 평소 좋아하는 담요·간식 챙기기' }
+};
+
+const PET_LUCKY_COLORS = [
+  { name: '코랄 피치', hex: '#F28B70', tip: '기운을 밝혀 주는 포근한 핑크빛' },
+  { name: '세이지 그린', hex: '#7FB49A', tip: '마음을 가라앉히는 차분한 풀빛' },
+  { name: '버터 옐로', hex: '#F4D27A', tip: '함께 웃는 시간을 늘려 주는 볕빛' },
+  { name: '라벤더', hex: '#B9A7D8', tip: '잠자리 전 마음을 낮춰 주는 보랏빛' },
+  { name: '스카이 블루', hex: '#8BB8D9', tip: '물과 산책길이 잘 맞는 맑은 하늘빛' },
+  { name: '체리 레드', hex: '#E3657A', tip: '애정 표현이 잘 통하는 장미빛' },
+  { name: '크림 베이지', hex: '#EAD7BF', tip: '안정감을 주는 담요빛' },
+  { name: '민트', hex: '#9ED9C7', tip: '호흡을 고르게 하는 산뜻한 민트빛' }
+];
+
+function petTimeSlot(kind, topTag, humanAge) {
+  const dog = {
+    walk: '오전 7~8시 · 해 질 무렵 5~6시', home: '오전 10시~낮 12시 볕 드는 시간', sleepy: '오후 1~2시 낮잠 전 · 해 질 녘 짧은 놀이',
+    food: '식사 20분 전 (밥 전 사냥 놀이)', aff: '기상 직후 10분 · 잠들기 전 10분', jealous: '집사가 집에 돌아온 직후 10분 1:1',
+    scared: '오전 9~11시 조용한 시간', stubborn: '오전 10~11시 집중이 좋을 때', genius: '오후 4~6시 노즈워크·퍼즐',
+    naughty: '오후 5~7시 공놀이', friendly: '오후 4~6시 산책·사람 많은 시간', none: '오전 8~9시 · 오후 5~7시'
+  };
+  const cat = {
+    walk: '해 질 무렵 5~7시 창가·베란다 산책', home: '낮 11시~오후 2시 창가 햇살', sleepy: '해 질 녘 5~7시 10분 놀이',
+    food: '식사 15분 전 낚싯대 사냥 놀이', aff: '기상 직후 · 잠들기 전 10분 스킨십', jealous: '퇴근 직후 10분 1:1 놀이',
+    scared: '오전 9~11시 조용한 시간', stubborn: '오전 10~11시 컨디션 좋을 때', genius: '저녁 7~9시 숨은 간식 찾기',
+    naughty: '밤 9~10시 낚싯대 사냥 놀이 후 간식', friendly: '해 질 무렵 5~7시 조용한 창가', none: '해 질 무렵 5~7시 · 밤 9시 전 10분'
+  };
+  const map = kind === 'cat' ? cat : dog;
+  let slot = map[topTag] || map.none;
+  if (humanAge > 55) slot += ' (짧게 나눠서)';
+  return slot;
+}
+
+function petInnerThird(r) {
+  const petShare = r.petShare, ownerShare = r.ownerShare;
+  const pet = r.input.petName, owner = r.input.ownerName;
+  let hier;
+  if (petShare >= 72) hier = `우리 집 서열은 내가 ${petShare}%로 압도적 1위야. ${J(owner, '는', '은')} 이름만 집사, 실제론 내 전속 매니저지.`;
+  else if (petShare >= 58) hier = `서열은 나 ${petShare}% vs ${owner} ${ownerShare}% — 내가 한 수 위지만 동등한 거주인은 인정해 줄게.`;
+  else if (petShare >= 45) hier = `권력은 반반(${petShare}% vs ${ownerShare}%) — 공동 대표야. 근데 간식 결정권은 내가 쥐고 있어.`;
+  else hier = `서열상 ${J(owner, '가', '이')} ${ownerShare}%로 앞서지만… 방석 주인은 나야. 그건 안 바뀌어.`;
+  const past = `사람 나이 ${r.humanAge}살(${r.breed}) · 전생엔 우리가 「${r.title.t}」였으니, 지금 이 서열도 우연이 아니야.`;
+  return `${hier} ${past}`;
+}
+
+function petPastStory(r) {
+  const t = r.title;
+  const ownerRole = r.petShare >= 58 ? '간식을 챙겨 주고 마음 편히 기대는 쪽' : r.petShare >= 45 ? '힘을 반반 나눠 가진 동료' : '한 발 물러서서 든든하게 지지해 주는 쪽';
+  const petRole = r.petShare >= 58 ? '눈빛 하나로 모든 걸 다 시키는 쪽' : r.petShare >= 45 ? '서로의 리듬을 맞춰 가는 공동 대표' : '조용히 곁을 지키며 신뢰를 쌓는 쪽';
+  const mbtiTxt = r.input.mbti ? `${r.input.mbti} 기질` : '성향';
+  return `전생에 두 사람은 「${t.t}」 사이였어요. ${t.d} 그 인연이 지금도 이어져 ${r.input.ownerName}는 ${ownerRole}, ${r.input.petName}는 ${petRole}으로 다시 만났다는 이야기예요. ${r.input.petName}의 사람 나이 ${r.humanAge}살(${r.stage})과 ${r.input.ownerName}의 ${mbtiTxt}이 이번 생에서도 같은 역할을 이어 가고 있죠.`;
+}
+
+function petBetaLucky(r) {
+  const month = new Date().getMonth() + 1;
+  const idx = hashStr(`${r.input.petName}|${r.input.ownerName}|${month}`) % PET_LUCKY_COLORS.length;
+  return { month, lucky: PET_LUCKY_COLORS[idx] };
+}
+
+function buildPetBetaReportHTML(r) {
+  if (!r) return '';
+  const petName = r.input.petName, ownerName = r.input.ownerName;
+  const topTag = r.topTag || 'none';
+  const topTrait = r.topTrait || 'none';
+  const fill = s => esc(fillTpl(s, petName, ownerName));
+  const inner1 = fill(PET_INNER_TAG[topTag] || PET_INNER_TAG.none);
+  let inner2Tpl = PET_INNER_TRAIT[topTrait] || PET_INNER_TRAIT.none;
+  if (r.input.mbti) inner2Tpl += ` ${r.input.mbti} 기질도 내 눈엔 다 보여 — 그 기운이 {pet}에게도 살짝 묻어 있어.`;
+  const inner2 = fill(inner2Tpl);
+  const inner3 = esc(petInnerThird(r));
+  const innerHtml = [inner1, inner2, inner3].map((ln, i) => `<div class="line-item"><span class="line-num">${i + 1}</span><div>${ln}</div></div>`).join('');
+  const routines = [
+    PET_ROUTINE_TAG[topTag] || PET_ROUTINE_TAG.none,
+    PET_ROUTINE_TRAIT[topTrait] || PET_ROUTINE_TRAIT.none,
+    petAgeRoutine(r.kind, r.humanAge)
+  ].map((rt, i) => `<div class="beta-routine"><span class="beta-routine-num">${i + 1}</span><div class="beta-routine-body"><div class="beta-routine-title">${fill(rt.title)}</div><p class="beta-routine-how">${fill(rt.how)}</p><p class="beta-routine-why">${fill(rt.why)}</p></div></div>`).join('');
+  const sulk = PET_SULK[topTag] || PET_SULK.none;
+  const { month, lucky } = petBetaLucky(r);
+  const timeSlot = petTimeSlot(r.kind, topTag, r.humanAge);
+  const tagChips = r.input.tags.map(id => TAG_MAP[id] ? `<span class="beta-tag">${TAG_MAP[id].emoji} ${esc(TAG_MAP[id].label)}</span>` : '').join('');
+  const thisMonthRx = `${lucky.name} 색의 장난감·담요 하나를 곁에 두고, ${timeSlot} 타이밍에 10분만 온전히 ${petName}에게 집중해 주세요.`;
+  return `
+    <div class="beta-notice">${esc(PET_BETA_NOTICE)}</div>
+    <div class="beta-head">
+      <span class="beta-pill-report">오픈 베타 무료 공개</span>
+      <h3 class="beta-title">${esc(petName)} × ${esc(ownerName)} 심화 리포트</h3>
+      <p class="beta-meta">${KIND_INFO[r.kind].emoji} ${KIND_INFO[r.kind].label} · ${esc(r.breed)} · 사람 나이 ${r.humanAge}살(${esc(r.stage)}) · 궁합 ${r.overall}% · 전생 「${esc(r.title.t)}」</p>
+      <div class="beta-tags">${tagChips}<span class="beta-tag sage">${esc(r.title.t)}</span></div>
+    </div>
+    <div class="beta-sec">
+      <h4 class="beta-sec-title">📖 전생 이야기 풀버전</h4>
+      <div class="beta-story"><p>${esc(petPastStory(r))}</p></div>
+    </div>
+    <div class="beta-sec">
+      <h4 class="beta-sec-title">🗯️ 우리 아이 속마음 팩폭 3줄 번역</h4>
+      <div class="lines" style="margin-top:0">${innerHtml}</div>
+    </div>
+    <div class="beta-sec">
+      <h4 class="beta-sec-title">🧸 집사 ↔ 반려동물 찰떡 생활 루틴 &amp; 놀이 처방전 3가지</h4>
+      ${routines}
+    </div>
+    <div class="beta-sec">
+      <h4 class="beta-sec-title">⚠️ 주의할 삐짐 포인트 &amp; 화해 치트키</h4>
+      <div class="beta-key-card">
+        <div class="beta-key-row avoid"><span class="beta-k-small">삐짐 포인트</span><p>${fill(sulk.point)}</p></div>
+        <div class="beta-key-row"><span class="beta-k-small">화해 치트키</span><p>${fill(sulk.fix)}</p></div>
+      </div>
+    </div>
+    <div class="beta-sec">
+      <h4 class="beta-sec-title">🍀 ${month}월 행운 컬러 &amp; 추천 산책/놀이 시간대</h4>
+      <div class="beta-lucky">
+        <div class="beta-lucky-box"><span class="beta-lucky-l">${month}월 행운 컬러</span><span class="beta-lucky-v"><i class="beta-swatch" style="background:${lucky.hex}"></i>${esc(lucky.name)}</span><span class="beta-sec-sub">${esc(lucky.tip)}</span></div>
+        <div class="beta-lucky-box"><span class="beta-lucky-l">추천 산책/놀이 시간대</span><span class="beta-lucky-v">${esc(timeSlot)}</span></div>
+        <div class="beta-rx"><span class="beta-lucky-l">이번 달 한 줄 처방</span><p>${esc(thisMonthRx)}</p></div>
+      </div>
+    </div>
+    <button type="button" class="beta-copy-btn" data-act="copy-report">📋 심화 리포트 텍스트 복사</button>
+    <p class="beta-disclaimer">재미·참고용 궁합 리포트예요. 사진은 기기 안에서만 분석되고, 실제 아이의 마음은 사랑과 관찰이 결정해요.</p>
+  `;
+}
+
+function buildPetBetaReportText(r) {
+  if (!r) return '';
+  const topTag = r.topTag || 'none';
+  const topTrait = r.topTrait || 'none';
+  const fill = s => fillTpl(s, r.input.petName, r.input.ownerName);
+  const inner1 = fill(PET_INNER_TAG[topTag] || PET_INNER_TAG.none);
+  let inner2Tpl = PET_INNER_TRAIT[topTrait] || PET_INNER_TRAIT.none;
+  if (r.input.mbti) inner2Tpl += ` ${r.input.mbti} 기질도 내 눈엔 다 보여 — 그 기운이 {pet}에게도 살짝 묻어 있어.`;
+  const inner2 = fill(inner2Tpl);
+  const inner3 = petInnerThird(r);
+  const routines = [
+    PET_ROUTINE_TAG[topTag] || PET_ROUTINE_TAG.none,
+    PET_ROUTINE_TRAIT[topTrait] || PET_ROUTINE_TRAIT.none,
+    petAgeRoutine(r.kind, r.humanAge)
+  ];
+  const sulk = PET_SULK[topTag] || PET_SULK.none;
+  const { month, lucky } = petBetaLucky(r);
+  const timeSlot = petTimeSlot(r.kind, topTag, r.humanAge);
+  const lines = [];
+  lines.push(PET_BETA_NOTICE);
+  lines.push(`${r.input.petName} × ${r.input.ownerName} 심화 리포트`);
+  lines.push(`${KIND_INFO[r.kind].label} ${r.breed} · 사람 나이 ${r.humanAge}살(${r.stage}) · 궁합 ${r.overall}% · 전생 「${r.title.t}」`);
+  lines.push('');
+  lines.push('📖 전생 이야기 풀버전');
+  lines.push(petPastStory(r));
+  lines.push('');
+  lines.push('🗯️ 우리 아이 속마음 팩폭 3줄 번역');
+  lines.push(`1. ${inner1}`);
+  lines.push(`2. ${inner2}`);
+  lines.push(`3. ${inner3}`);
+  lines.push('');
+  lines.push('🧸 찰떡 생활 루틴 & 놀이 처방전 3가지');
+  routines.forEach((rt, i) => lines.push(`${i + 1}. ${fill(rt.title)} — ${fill(rt.how)} (${fill(rt.why)})`));
+  lines.push('');
+  lines.push('⚠️ 주의할 삐짐 포인트 & 화해 치트키');
+  lines.push(`삐짐 포인트: ${fill(sulk.point)}`);
+  lines.push(`화해 치트키: ${fill(sulk.fix)}`);
+  lines.push('');
+  lines.push(`🍀 ${month}월 행운 컬러 & 추천 시간대`);
+  lines.push(`행운 컬러: ${lucky.name} (${lucky.tip})`);
+  lines.push(`추천 산책/놀이 시간대: ${timeSlot}`);
+  lines.push(`이번 달 한 줄 처방: ${lucky.name} 색의 장난감·담요 하나를 곁에 두고, ${timeSlot} 타이밍에 10분만 온전히 ${r.input.petName}에게 집중해 주세요.`);
+  lines.push('');
+  lines.push('재미·참고용 · ' + SHARE_URL);
+  return lines.join('\n');
+}
+
+async function copyPetText(text) {
+  let copied = false;
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(text); copied = true; }
+  } catch (e) {}
+  if (!copied) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '0'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      copied = document.execCommand('copy'); ta.remove();
+    } catch (e) { copied = false; }
+  }
+  toast(copied ? '심화 리포트를 복사했어요! 📋' : '리포트를 복사하지 못했어요. 길게 눌러 복사해 주세요.');
+}
+
+function refreshPetBetaReport(scroll) {
+  const box = $('#petBetaReport');
+  if (!box) return;
+  if (!state.result || !state.reportUnlocked) {
+    box.classList.add('hidden'); box.innerHTML = ''; return;
+  }
+  box.innerHTML = buildPetBetaReportHTML(state.result);
+  box.classList.remove('hidden');
+  const btn = document.querySelector('[data-act="report-open"]');
+  if (btn) { btn.classList.add('on'); btn.textContent = '✅ 오늘 무료로 전체 리포트 열림 · 다시 보기'; }
+  const cb = box.querySelector('[data-act="copy-report"]');
+  if (cb) cb.addEventListener('click', () => copyPetText(buildPetBetaReportText(state.result)));
+  if (scroll) setTimeout(() => box.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+}
+
+function openPetBetaReport() {
+  if (!state.result) return;
+  state.reportUnlocked = true;
+  gcEvent('click/pet-pay-990-report', '990원 심화 리포트 · 오픈 베타 무료 열기');
+  refreshPetBetaReport(true);
+  toast('오픈 베타 기념! 오늘은 무료로 전체 리포트를 열어 드렸어요 🎉');
+}
+
 function renderResult(r) {
   const ePet = esc(r.input.petName), eOwner = esc(r.input.ownerName), eBreed = esc(r.breed);
   const kindInfo = KIND_INFO[r.kind];
@@ -2020,17 +2376,18 @@ function renderResult(r) {
 
     <section class="offer-card report" aria-labelledby="offerTitle2">
       <div class="offer-top">
-        <span class="offer-pill coral">정식 오픈 준비 중</span>
+        <span class="offer-pill coral">오픈 베타 무료 공개</span>
         <span class="offer-no">NO.2</span>
       </div>
       <h3 class="offer-title" id="offerTitle2">심화 리포트 · 폰 배경화면 세트</h3>
-      <p class="offer-desc"><b>전생 이야기 풀버전</b> + <b>고화질 폰 배경화면 · 인화용 프레임 3종</b></p>
+      <p class="offer-desc"><b>전생 이야기 풀버전</b> + <b>속마음·생활 루틴·삐짐 치트키·행운 처방전</b></p>
       <div class="offer-price-row">
         <span class="offer-price">990원 <small>1회</small></span>
-        <span class="offer-price-note">정식 오픈 때 알림으로<br>알려드려요</span>
+        <span class="offer-price-note">정식 오픈 시 990원<br>오늘은 오픈 베타 무료</span>
       </div>
-      <button type="button" class="offer-btn ${state.reportNotify ? 'on' : ''}" data-act="report-notify" aria-pressed="${state.reportNotify}">${state.reportNotify ? '✅ 오픈 알림 찜 완료 — 다시 누르면 취소' : '🔔 오픈 알림 찜하기'}</button>
-      <p class="offer-note">지금은 알림 찜만 받아요 · 실제 결제 창이 아니에요</p>
+      <button type="button" class="offer-btn ${state.reportUnlocked ? 'on' : ''}" data-act="report-open">${state.reportUnlocked ? '✅ 오늘 무료로 전체 리포트 열림 · 다시 보기' : '🎁 990원 심화 리포트 보기 (오픈 베타 무료)'}</button>
+      <p class="offer-note">정식 오픈 전 베타 기념 · 오늘은 무료로 전체 내용을 열어 드려요!</p>
+      <div id="petBetaReport" class="beta-report hidden" aria-live="polite"></div>
     </section>
 
     <section class="offer-card goods" aria-labelledby="offerTitle3">
@@ -2056,6 +2413,7 @@ function renderResult(r) {
 
   const body = $('#resultBody');
   body.innerHTML = html;
+  refreshPetBetaReport(false);
 
   // 등장 애니메이션
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2540,12 +2898,6 @@ const PICK_LABELS = { keyring: '키링', case: '폰케이스', mug: '머그컵',
 function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
 function lsSet(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
 function syncOfferUI() {
-  const rb = document.querySelector('[data-act="report-notify"]');
-  if (rb) {
-    rb.classList.toggle('on', state.reportNotify);
-    rb.setAttribute('aria-pressed', String(state.reportNotify));
-    rb.textContent = state.reportNotify ? '✅ 오픈 알림 찜 완료 — 다시 누르면 취소' : '🔔 오픈 알림 찜하기';
-  }
   const gb = document.querySelector('[data-act="goods-notify"]');
   if (gb) {
     gb.classList.toggle('on', state.goodsNotify);
@@ -2553,17 +2905,6 @@ function syncOfferUI() {
     gb.textContent = state.goodsNotify ? '✅ 굿즈 출시 알림 받음 — 다시 누르면 취소' : '🔔 굿즈 출시 알림 받기';
   }
   $$('[data-act="goods-pick"]').forEach(c => c.setAttribute('aria-pressed', String(state.goodsPick === c.dataset.pick)));
-}
-function toggleReportNotify() {
-  state.reportNotify = !state.reportNotify;
-  lsSet(OFFER_KEYS.report, state.reportNotify ? '1' : null);
-  syncOfferUI();
-  if (state.reportNotify) {
-    gcEvent('click/pet-pay-990-report', '990원 심화 리포트 · 배경화면 알림 찜');
-    toast('오픈 알림을 찜했어요! 실제 결제 창은 아니고, 정식 오픈 때 알려드릴게요 🔔');
-  } else {
-    toast('오픈 알림 찜을 취소했어요.');
-  }
 }
 function toggleGoodsNotify() {
   state.goodsNotify = !state.goodsNotify;
@@ -2711,7 +3052,7 @@ function bindEvents() {
     if (act === 'tone') { state.tone = el.dataset.tone; updateTone(); }
     else if (act === 'save') { saveCard(); }
     else if (act === 'share') { shareResult(); }
-    else if (act === 'report-notify') { toggleReportNotify(); }
+    else if (act === 'report-open') { openPetBetaReport(); }
     else if (act === 'goods-notify') { toggleGoodsNotify(); }
     else if (act === 'goods-pick') { pickGoods(el.dataset.pick); }
     else if (act === 'mission') { toggleWeeklyMission(el); }
